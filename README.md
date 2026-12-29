@@ -1,12 +1,12 @@
 # Kettu Replay
 
-[简体中文](README.zh-CN.md) · [Download v0.3.1](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.1) · [MIT license](LICENSE)
+[简体中文](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/README.zh-CN.md) · [Download v0.3.2](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.2) · [MIT license](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/LICENSE)
 
 Review failed tool calls, repeated attempts and tool choices in recent Kettu sessions. Open the original session from a finding to see what happened. Scans run on demand, entirely on your computer.
 
 ## Install and run
 
-1. Download `kettu-replay-0.3.1.zip` from the GitHub release and extract it. You can also use the source folder containing `plugin.json`.
+1. Download `kettu-replay-0.3.2.zip` from the GitHub release and extract it. You can also use the source folder containing `plugin.json`.
 2. In Kettu, go to **Marketplace → Add → From a folder or file…**. Select the folder, review the permissions below and install. The plugin needs no Node.js installation, credentials or external service.
 3. Open **Replay** in the sidebar. Scan the latest 20 or 80 sessions. Open **Tools** for failures or **Tool choice** for interface usage. Select a finding, then an evidence row to open its session.
 
@@ -14,7 +14,7 @@ Suppose a command fails twice with the same connection error, then succeeds. Wit
 
 ## How to read the results
 
-- **Audit** compares past calls with the current global memory index and each session’s local `AGENTS.md`. Supported patterns cover delegation mode, model routing, FlClash restarts, Mobile MCP, git push, git commit and npm. A rule activates only when an instruction matches. One call can match several rules and counts once in the overview. Use the agent, turn, tool number and rule source to verify it.
+- **Audit** compares past calls with the current global memory index and each session’s local `AGENTS.md`. Supported patterns cover delegation mode (`start_session`), `git push`, `git commit` and `npm`. A rule activates only when an instruction matches. One call can match several rules and counts once in the overview. Use the agent, turn, tool number and rule source to verify it.
 - **Corrections** records the first matching correction per turn. Suggested rules, skills, evaluation examples and prompts use fixed templates. Check the original conversation before using a suggestion.
 - **Tools** gives each failed call one of 13 classifications, including a separate search miss and an unknown category. Structured errors take priority. A retry must immediately follow a failure in the same turn with the same tool kind, title and complete input. Repeated, unchanged nonempty error excerpts flag a possible invalid retry. Intervening calls, cancellations, truncated inputs and search misses cannot establish one.
 - **Tool choice** compares browser, desktop and device operations with the user’s stated goal and earlier completed or failed alternatives. It distinguishes requests, fallbacks, possible conflicts, cases for review and insufficient evidence. Sequence alone cannot establish that two calls had the same goal.

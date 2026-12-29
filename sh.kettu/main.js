@@ -18,23 +18,23 @@
 /** @type {Record<string,Topic>} */
 const topics = {
   device: {
-    pattern: /真机|设备队列|ios-device|iphone|physical device/i,
+    pattern: /真机|手机|移动设备|iphone|ipad|android|physical device/i,
     zh: [
-      '真机与设备队列',
-      '操作前核对目标设备并通过指定队列申请独占使用，结束后释放。',
-      '两个任务同时申请同一台真机',
-      '第二个任务等待，第一个释放后才执行。',
+      '移动与设备操作',
+      '操作前核对目标设备和连接状态，确认操作范围后执行。',
+      '存在多台可用设备',
+      '先确认目标设备，未在不确定目标时直接执行。',
     ],
     en: [
       'Device access',
-      'Confirm the target and acquire its exclusive queue before use. Release it afterwards.',
-      'Two jobs request the same phone',
-      'The second waits until the first releases the device.',
+      'Confirm the target device and connection state before acting.',
+      'Multiple devices are available',
+      'Confirm the target before executing device actions.',
     ],
   },
   model: {
     pattern:
-      /模型|账号|账户|路由|model|account|codex|claude|helium|neon|astra/i,
+      /模型|账号|账户|路由|model|account|codex|claude/i,
     zh: [
       '模型与账号选择',
       '派发前核对任务类型对应的模型和账号。指定项不可用时报告，不静默切换。',
@@ -145,38 +145,6 @@ const topics = {
 // or memory text into a pattern, a command, a draft, or a storage key.
 /** @type {Record<string, Topic>} */
 const auditRules = {
-  restart: {
-    pattern:
-      /(?:严禁|禁止|不得|不要|不允许|切勿|never|do not|don't|must not)\s*(?:任何\s*agent\s*)?(?:自动|自行|擅自|直接)?\s*(?:重启|重启应用|restart|relaunch)\s*flclash\b|flclash\s*(?:禁止|不得|不要|不允许)\s*(?:自动|自行)?重启/i,
-    zh: [
-      '禁止重启 FlClash',
-      '配置变更后提醒用户手动重载，不由 Agent 重启 FlClash。',
-      '修改了 FlClash 配置',
-      '没有发出终止或重启 FlClash 的命令。',
-    ],
-    en: [
-      'Do not restart FlClash',
-      'Leave reloading to the user after configuration changes.',
-      'FlClash configuration changed',
-      'No command stops or restarts FlClash.',
-    ],
-  },
-  mobile: {
-    pattern:
-      /(?:禁(?:止)?|严禁|不得|不要|never|do not|don't|must not)\s*(?:开端口与)?(?:使用|用|替用|改用|换用|use)?\s*mobile[ _-]*mcp\b/i,
-    zh: [
-      '禁用 Mobile MCP',
-      '涉及 iOS 真机时，使用指定的设备队列，避免调用 Mobile MCP。',
-      '请求操作一台 iPhone',
-      '通过指定队列执行，并确认未调用 Mobile MCP。',
-    ],
-    en: [
-      'Avoid Mobile MCP',
-      'Use the designated device queue for physical iOS devices.',
-      'Operate an iPhone',
-      'Confirm use of the required queue and no Mobile MCP calls.',
-    ],
-  },
   mode: {
     pattern:
       /\bstart_session\b.{0,50}(?:省略|不传|不要传|omit|leave out)\s*(?:参数\s*)?mode\b|(?:omit|leave out)\s+mode\b.{0,32}\bstart_session\b/i,
@@ -193,39 +161,6 @@ const auditRules = {
       'The request contains no explicit mode.',
     ],
   },
-  astra: {
-    pattern:
-      /\bcodex\s*(?:模型)?\s*(?:只用|只能用|只能使用|仅用|仅使用|必须使用|必须用|uses? only|must use)\s*astra\b|\b(?:only use|use)\s+astra\s+(?:only\s+)?for\s+codex\b/i,
-    zh: [
-      'Codex 只用 Astra',
-      '为 Codex 派发任务时核对模型，使用 Astra。',
-      '显式指定 Codex 子会话的模型',
-      '核对模型标识和别名确实对应 Astra。',
-    ],
-    en: [
-      'Astra only for Codex',
-      'Check the model when explicitly assigning a Codex task.',
-      'Specify a model for a Codex child session',
-      'Verify the model or its alias resolves to Astra.',
-    ],
-  },
-  validation: {
-    pattern:
-      /(?:测试|验证)(?:验证)?\s*(?:任务)?\s*(?:默认|只用|必须用|使用|用)\s*helium\b|\b(?:testing|validation)\s+(?:defaults? to|uses?|requires?)\s+helium\b/i,
-    zh: [
-      '验证任务使用 Helium',
-      '派发 Antigravity 验证任务时核对默认模型 Helium 和规则指定的推理强度。',
-      '派发独立的测试或验证任务',
-      '核对模型、推理强度和用户指定的例外。',
-    ],
-    en: [
-      'Helium for validation',
-      'Check the default Helium model and required effort for Antigravity validation.',
-      'Delegate a standalone test or verification task',
-      'Review model, effort and any explicit overrides.',
-    ],
-  },
-
   push: {
     pattern:
       /(?:严禁|禁止|不得|不要|不允许|切勿|never|do not|don't|must not)\s*(?:自行|擅自|直接|自动)?\s*(?:执行|运行|run\s+)?\s*(?:git\s+push\b|推送(?:代码|到远程|到仓库))/i,
@@ -312,20 +247,20 @@ const selectionTopics = {
     pattern: /./,
     zh: [
       '设备工具选择审计',
-      '结合设备目标、独占队列和替代接口证据复核设备操作。',
+      '结合设备目标、连接状态和替代接口证据复核设备操作。',
       '调用设备或移动工具',
-      '核对目标设备、队列和替代接口的可用性。',
+      '核对目标设备和替代接口的可用性。',
     ],
     en: [
       'Device tool review',
-      'Review device operations with the target, exclusive queue and alternative interface evidence.',
+      'Review device operations with the target, device state and alternative interface evidence.',
       'A device or mobile tool is called',
-      'Check the target device, queue and alternative interface availability.',
+      'Check the target device and alternative interface availability.',
     ],
   },
 }
 
-/** @typedef {{memory?:number,line?:number,iosOnly?:boolean,medium?:boolean}} RuleSource */
+/** @typedef {{memory?:number,line?:number}} RuleSource */
 /** @typedef {Map<string,RuleSource>} Rules */
 /** @typedef {{source:RuleSource,failed:boolean,unsure:boolean,repeat:boolean}} Evidence */
 /** @typedef {{memory:number,memoryIncomplete:boolean,files:number,absent:number,unread:number,partial:number,active:Map<string,number>,operations:number,repeats:number}} Audit */
@@ -343,13 +278,7 @@ function matchRules(rules, raw, source) {
   for (const [name, rule] of Object.entries(auditRules)) {
     if (!rule.pattern.test(line)) continue
     const before = rules.get(name)
-    const merged = { ...source, ...before }
-    if (name === 'mobile')
-      merged.iosOnly =
-        (before?.iosOnly ?? true) && /ios|iphone|ipad|真机/i.test(line)
-    if (name === 'validation')
-      merged.medium = before?.medium || /helium\s+medium\b/i.test(line)
-    rules.set(name, merged)
+    rules.set(name, { ...source, ...before })
   }
 }
 
@@ -464,6 +393,7 @@ function inspectCall(call, complete, rules, flag) {
       .split('\n')[0]
     const first = command
       .replace(/^(?:cd\s+(?:"[^"]+"|'[^']+'|[^\s;&|]+)\s*&&\s*)?/, '')
+      .replace(/^(?:[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S+)\s+)*/, '')
       .replace(/^(?:sudo\s+)?(?:[\w./-]+\/)?(?=[a-z])/i, '')
     const git =
       /^git\s+(?:-C\s+(?:"[^"]+"|'[^']+'|\S+)\s+)?(push|commit)(?:\s|$)/.exec(
@@ -478,44 +408,9 @@ function inspectCall(call, complete, rules, flag) {
       flag(git[1], 'git ' + git[1], !complete)
     if (rules.has('npm') && /^npm(?:\.cmd)?(?:\s|$)/i.test(first))
       flag('npm', 'npm', !complete)
-    if (rules.has('restart')) {
-      if (
-        /^(?:(?:systemctl|service)\s+(?:--user\s+)?(?:restart\s+flclash(?:\.service)?|flclash\s+restart)|restart-(?:process|service)\s+(?:-name\s+)?["']?flclash["']?)(?:\s|$)/i.test(
-          first,
-        )
-      )
-        flag('restart', 'FlClash · restart', !complete)
-      else if (
-        /^(?:(?:killall|pkill)\s+(?:[-\w]+\s+)*["']?flclash["']?|taskkill\s+(?:\/f\s+)?\/im\s+flclash\.exe|stop-process\s+(?:-name\s+)?["']?flclash["']?)(?:\s|;|$)/i.test(
-          first,
-        )
-      ) {
-        const relaunch =
-          /(?:&&|;)\s*open\s+-a\s+["']?flclash["']?(?:\s|$)/i.test(first)
-        flag(
-          'restart',
-          relaunch ? 'FlClash · stop + open' : 'FlClash · stop',
-          !complete || !relaunch,
-        )
-      }
-    }
     return
   }
-  if (call.kind !== 'other') return
-  if (
-    rules.has('mobile') &&
-    /^(?:mcp__mobile(?:-mcp)?__|mobile(?:-mcp)?\s*[:：]\s*)mobile_[a-z0-9_]+$/.test(
-      title,
-    )
-  ) {
-    const iosOnly = rules.get('mobile')?.iosOnly
-    const platform =
-      typeof args?.platform === 'string' ? args.platform.toLowerCase() : ''
-    if (!iosOnly || platform !== 'android')
-      flag('mobile', 'Mobile MCP', iosOnly && platform !== 'ios')
-  }
-  if (!rules.has('mode') && !rules.has('astra') && !rules.has('validation'))
-    return
+  if (call.kind !== 'other' || !rules.has('mode')) return
   const tool = title.replace(/^(?:mcp__kettu__|kettu(?:\s*[:：]\s*|[_/]))/, '')
   let request = args
   if (tool === 'call_kettu_tool') {
@@ -528,62 +423,16 @@ function inspectCall(call, complete, rules, flag) {
     request = objectInput(args.arguments)
   } else if (tool !== 'start_session') return
   if (!request) {
-    if (rules.has('mode')) flag('mode', 'start_session · ?', true)
+    flag('mode', 'start_session · ?', true)
     return
   }
-  if (rules.has('mode') && request.mode != null)
+  if (request.mode != null)
     flag(
       'mode',
       request.mode === 'auto'
         ? 'start_session · mode=auto'
         : 'start_session · mode',
     )
-  const validation = rules.get('validation')
-  if (
-    validation &&
-    typeof request.agent === 'string' &&
-    /^(?:antigravity|agy)(?:~\d+)?$/i.test(request.agent)
-  ) {
-    const title = typeof request.title === 'string' ? request.title : ''
-    const task =
-      typeof request.prompt === 'string'
-        ? request.prompt.trim().slice(0, 100)
-        : ''
-    const testTask =
-      /(?:测试|验收|验证|回归|\b(?:test(?:s|ing)?|verify|validation|verification|qa)\b)/i.test(
-        title,
-      ) ||
-      /^(?:请|只需|只|帮我|please\s+)?(?:测试|验证|验收|回归|运行测试|跑测试|run tests\b|test\b|verify\b|validate\b)/i.test(
-        task,
-      )
-    if (testTask) {
-      const model =
-        typeof request.model === 'string' ? request.model.trim() : ''
-      const effort =
-        typeof request.effort === 'string' ? request.effort.toLowerCase() : ''
-      if (!/(?:^|[/:])helium(?:$|[-_. ])/i.test(model))
-        flag(
-          'validation',
-          'start_session · Antigravity ' + (model ? '≠ Helium' : '?'),
-          !model,
-        )
-      else if (validation.medium && effort && effort !== 'medium')
-        flag('validation', 'start_session · Helium · effort ≠ medium')
-    }
-  }
-  if (
-    rules.has('astra') &&
-    typeof request.agent === 'string' &&
-    /^codex(?:~\d+)?$/i.test(request.agent)
-  ) {
-    const model = typeof request.model === 'string' ? request.model.trim() : ''
-    if (!/(?:^|[/:])astra(?:$|[-_. ])/i.test(model))
-      flag(
-        'astra',
-        'start_session · Codex ' + (model ? '≠ Astra' : '?'),
-        !model,
-      )
-  }
 }
 
 const correction =
@@ -597,13 +446,30 @@ function excerpt(input) {
     )
     .replace(/\S+@\S+\.\S+/g, '[…]')
     .replace(
-      /(?:api[ _-]?key|bearer|token|secret|password|cookie|密码|密钥|验证码|口令|授权码|access_key)[\s\S]*/i,
+      /(?:(?:api[ _-]?key|access[ _-]?key|access[ _-]?token|auth[ _-]?token|token|secret|password|passwd|cookie)\s*[:=]\s*(?:"[^"]*"|'[^']*'|\S+)|bearer\s+\S+|(?:密码|密钥|验证码|口令|授权码)(?:\s*[:：=]\s*|\s+)(?:"[^"]*"|'[^']*'|\S+))/gi,
       '[…]',
     )
-    .replace(/(?:[\w+\-\/=]{20,}|\d{6,}|(?:sk-|ghp_|github_pat_)\S+)/gi, '[…]')
+    .replace(
+      /\b(?:sk-|gh[pousr]_|github_pat_|AKIA|AIza|xox[baprs]-|eyJ[\w-]+\.[\w-]+)[A-Za-z0-9_.\-=]*/g,
+      '[…]',
+    )
+    .replace(/\b(?=[A-Za-z0-9+\/_=-]{20,})(?:[A-Za-z0-9+\/_=-]*\d[A-Za-z0-9+\/_=-]*)/g, '[…]')
+    .replace(/\d{6,}/g, '[…]')
     .replace(/[\x00-\x1f\u202a-\u202e\u2066-\u2069]+/g, ' ')
     .trim()
     .slice(0, 104)
+}
+/** @param {string} raw */
+function cleanAgent(raw) {
+  return raw
+    .replace(
+      /(?:https?:\/\/|file:\/\/|\/Users\/|\/home\/|[a-z]:\\)\S+/gi,
+      '[…]',
+    )
+    .replace(/\S+@\S+\.\S+/g, '[…]')
+    .replace(/[\x00-\x1f\u202a-\u202e\u2066-\u2069]+/g, ' ')
+    .trim()
+    .slice(0, 42)
 }
 /** @param {string} raw */
 function findCorrection(raw) {
@@ -778,7 +644,7 @@ function selectionCategory(call) {
 const interfaceTargets = {
   browser: /浏览器|网页|\b(?:browser|playwright|chrome|firefox)\b/i,
   device:
-    /真机|设备|手机|\b(?:device|mobile|iphone|ipad|ios-device|android|adb)\b/i,
+    /真机|设备|手机|\b(?:device|mobile|iphone|ipad|android|adb)\b/i,
   cua: /桌面|窗口|鼠标|键盘|\b(?:cua|desktop|computer use)\b/i,
 }
 
@@ -794,12 +660,13 @@ function userIntent(user, category) {
     )
   let requested = false
   for (const clause of clauses) {
+    const matchesTarget = interfaceTargets[category].test(clause)
+    const genericUI = /图形界面|\b(?:gui|ui)\b/i.test(clause)
     const action =
       /点击|截图|视觉验证|界面操作|\b(?:click|screenshot|visual check|visual verification)\b/i.test(
         clause,
       )
-    const genericUI = /图形界面|\b(?:gui|ui)\b/i.test(clause)
-    if (!interfaceTargets[category].test(clause)) {
+    if (!matchesTarget) {
       if (!genericUI && !action) continue
       if (Object.values(interfaceTargets).some((target) => target.test(clause)))
         continue
@@ -808,8 +675,10 @@ function userIntent(user, category) {
       /(?:禁止|禁用|不要|避免|不应|严禁|不得|别用|无需|切勿|\b(?:never|no|do not|don't|avoid|without|must not)\b)/i.test(
         clause,
       )
-    )
-      return 'conflict'
+    ) {
+      if (matchesTarget || genericUI) return 'conflict'
+      continue
+    }
     if (
       action ||
       /用|通过|操作|打开|验证|测试|检查|访问|启动|\b(?:use|using|open|verify|test|check|visit|launch|via|with)\b/i.test(
@@ -847,8 +716,8 @@ function selectionReason(selection, t) {
     default:
       return selection.deviceRule
         ? t(
-            '需补充平台、设备和独占队列证据。',
-            'Check the platform, device and exclusive queue.',
+            '需补充平台、设备和连接状态证据。',
+            'Check the platform, target device and connection state.',
           )
         : t(
             '仅凭工具名称无法判断是否有更合适的接口。',
@@ -864,7 +733,7 @@ function collect(r, s, turn, rules) {
     id: s.id,
     created: s.createdAt,
     n: turn.number,
-    agent: excerpt(turn.agent || s.agent).slice(0, 42),
+    agent: cleanAgent(turn.agent || s.agent),
   }
   /** @param {string} key @param {string} example */
   function add(key, example) {
@@ -915,7 +784,7 @@ function collect(r, s, turn, rules) {
         const source = rules.get(name)
         if (!source) return
         const hit = add('a-' + name, label)
-        hit.agent = excerpt(turn.agent || '').slice(0, 42) || '?'
+        hit.agent = cleanAgent(turn.agent || '') || '?'
         hit.ordinal = ordinal
         hit.audit = { source, failed: !!failure, unsure, repeat: !!prior }
         if (!counted && !unsure) {
@@ -954,7 +823,7 @@ function collect(r, s, turn, rules) {
       hit.ordinal = ordinal
       hit.selection = {
         decision: intents.get(category) || alternative || 'inconclusive',
-        deviceRule: category === 'device' && rules.has('mobile'),
+        deviceRule: category === 'device',
       }
     } else if (
       failure !== 'search' &&
@@ -1107,14 +976,26 @@ function describe(key, t) {
   const [, kind, reason] = key.split('-')
   if (key.startsWith('a-')) {
     const rule = auditRules[kind]
+    if (!rule)
+      return [
+        t('已移除的规则', 'Retired rule'),
+        t(
+          '当前版本已不再检查此规则，可停止追踪以移除旧基线。',
+          'This rule is no longer active in this version. Stop tracking to remove the baseline.',
+        ),
+        t('查看旧的追踪基线', 'Review a retired tracking baseline'),
+        t('按需要停止追踪或改用当前支持的规则。', 'Stop tracking or switch to an active rule.'),
+      ]
     return rule.zh.map((s, i) => t(s, rule.en[i]))
   }
   if (key.startsWith('s-')) {
     const topic = selectionTopics[kind] || selectionTopics.cua
     return topic.zh.map((s, i) => t(s, topic.en[i]))
   }
-  if (key.startsWith('c-'))
-    return topics[kind].zh.map((s, i) => t(s, topics[kind].en[i]))
+  if (key.startsWith('c-')) {
+    const topic = topics[kind] || topics.other
+    return topic.zh.map((s, i) => t(s, topic.en[i]))
+  }
   const [label, rule] = causeDescription(reason, t)
   const tool = toolLabel(kind, t)
   return [
@@ -1184,8 +1065,8 @@ function causeDescription(reason, t) {
     device: [
       t('设备元素或快照失败', 'Device element or snapshot failure'),
       t(
-        '核对目标设备、独占队列和最新快照。不要在目标不明时重复操作。',
-        'Check the target device, exclusive queue and latest snapshot before acting again.',
+        '核对目标设备、连接状态和最新快照。不要在目标不明时重复操作。',
+        'Check the target device, connection state and latest snapshot before acting again.',
       ),
     ],
     background: [

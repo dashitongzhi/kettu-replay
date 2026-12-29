@@ -1,12 +1,12 @@
 # Kettu Replay · 会话复盘
 
-[English](README.md) · [下载 v0.3.1](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.1) · [MIT 许可](LICENSE)
+[English](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/README.md) · [下载 v0.3.2](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.2) · [MIT 许可](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/LICENSE)
 
 在本机回看 Kettu 会话，找出失败原因、连续重试和需要复核的工具选择。每条证据都能带你回到原会话。插件不会自动扫描，也不连接外部服务。
 
 ## 安装与首次扫描
 
-1. 从 GitHub Releases 下载 `kettu-replay-0.3.1.zip` 并解压。也可以使用包含 `plugin.json` 的源码目录。
+1. 从 GitHub Releases 下载 `kettu-replay-0.3.2.zip` 并解压。也可以使用包含 `plugin.json` 的源码目录。
 2. 在 Kettu 的「市场 → 添加 → 从文件夹或文件添加」中选择该目录，核对下方权限后安装。使用插件无需安装 Node.js 或提供密钥。
 3. 在左侧栏打开「会话复盘」，点击「扫描最近 20 个会话」，也可选最近 80 个。打开「工具」看失败归因，或在「工具选择」中核对某个操作。点证据行可打开原会话。
 
@@ -30,10 +30,6 @@
 | 支持的规则示例 | 检查的记录 |
 | --- | --- |
 | start_session 默认省略 mode | 直接派发或通过 Kettu 网关派发时显式提供 mode |
-| Codex 只用 Astra | 明确派发给 Codex 时的模型标识 |
-| 测试验证默认 Helium medium | 派发给 Antigravity 的测试任务标题或提示开头，以及显式的模型和推理强度 |
-| 禁止重启 FlClash | 常见重启命令或停止后重新打开的组合。单独停止列为证据不足 |
-| iOS 真机禁止使用 Mobile MCP | Mobile MCP 工具和显式平台。平台不明时标为证据不足 |
 | 禁止 git push | 首条命令中的推送尝试，跳过常见演练和帮助参数 |
 | 禁止 git commit | 首条命令中的提交尝试，跳过常见演练和帮助参数 |
 | 禁止使用 npm | 以 npm 或 npm.cmd 开始的命令 |

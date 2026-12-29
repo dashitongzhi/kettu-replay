@@ -106,14 +106,24 @@ test('retry requires complete matching input and same turn', async () => {
 test('redact excerpts, ignore quotes and keep drafts generic', async () => {
   const { act, view } = make({
     a: [
-      turn(1, '我说过模型用 Bluebird token=private'),
+      {
+        ...turn(
+          1,
+          '我说过模型用 Bluebird token limit 与 authentication_required token=private Bearer secretval sk-abc123456789012345678 密码: 998877',
+        ),
+        agent: 'antigravity~pro-st',
+      },
       turn(2, '> 我说过模型'),
     ],
   })
   await act('scan20')
   assert.equal(stats(await view())[0], 1)
   const detail = await view('c-model')
-  assert.doesNotMatch(JSON.stringify(detail), /private/)
+  const json = JSON.stringify(detail)
+  assert.doesNotMatch(json, /private|secretval|sk-abc|998877/)
+  assert.match(json, /token limit/)
+  assert.match(json, /authentication_required/)
+  assert.match(json, /antigravity~pro-st/)
   assert.doesNotMatch(
     JSON.stringify(detail.filter((b) => b.type === 'code')),
     /Bluebird/,
@@ -159,7 +169,7 @@ const local = (a, b) => ({
 
 test('audit pages through the global index, counts each operation once and attributes callers', async () => {
   const args = {
-    agent: 'codex~2',
+    agent: 'codex~work',
     model: 'SomethingElse',
     mode: 'auto',
     prompt: 'private-prompt',
@@ -181,6 +191,7 @@ test('audit pages through the global index, counts each operation once and attri
               tool: 'start_session',
               arguments: JSON.stringify(args),
             }),
+            shell('git push origin main'),
           ]),
           agent: 'controller-b',
         },
@@ -194,7 +205,7 @@ test('audit pages through the global index, counts each operation once and attri
                 memory(['派发要求: start_session 默认省略 mode']).text +
                 '\n(1 more; list_memories with layer global and offset 1 shows the next page)',
             }
-          : memory(['模型路由: Codex 只用 Astra，其他模型另行指定']),
+          : memory(['仓库要求: 禁止 git push']),
       files: local('## 约束\n- start_session 必须省略 mode'),
     },
   )
@@ -209,12 +220,12 @@ test('audit pages through the global index, counts each operation once and attri
     ],
   )
   const page = audit(await view())
-  assert.deepEqual(stats(page), [3, 1, 0])
+  assert.deepEqual(stats(page), [4, 1, 0])
   assert.deepEqual(
     rowsOf(page)
       .map((r) => r.id)
       .sort(),
-    ['a-astra', 'a-mode'],
+    ['a-mode', 'a-push'],
   )
   const detail = await view('a-mode')
   assert.deepEqual(
@@ -227,8 +238,8 @@ test('audit pages through the global index, counts each operation once and attri
   assert.match(JSON.stringify(detail), /调用失败/)
   assert.ok(!(await act('source', 'a-mode', 'hit-0'))?.error)
   assert.doesNotMatch(
-    JSON.stringify([page, detail, await view('a-astra')]),
-    /private-prompt|SomethingElse|其他模型另行指定/,
+    JSON.stringify([page, detail, await view('a-push')]),
+    /private-prompt|SomethingElse|仓库要求/,
   )
 })
 
@@ -277,7 +288,6 @@ test('unsupported, compliant, quoted, gateway help and unrelated calls produce n
         turn(1, '不要再执行 git push', [
           call('start_session', {
             agent: 'codex',
-            model: 'provider/astra-v1',
             prompt: 'mode=auto',
           }),
           call('kettu: call_kettu_tool', { tool: 'start_session' }),
@@ -289,16 +299,15 @@ test('unsupported, compliant, quoted, gateway help and unrelated calls produce n
           call('not_kettu: start_session', { mode: 'auto' }),
           call('read', { command: 'git push', mode: 'auto' }, { kind: 'read' }),
           shell('git push'),
-          shell('echo restart FlClash'),
+          shell('echo git commit'),
         ]),
       ],
     },
     {
       toolsCall: () =>
         memory([
-          'Codex 只用 Astra',
           'start_session 省略 mode',
-          '禁止任何 Agent 重启 FlClash',
+          '禁止 git commit',
         ]),
       files: local('可以使用 git push'),
     },
@@ -306,7 +315,7 @@ test('unsupported, compliant, quoted, gateway help and unrelated calls produce n
   await act('scan20')
   const page = audit(await view())
   assert.deepEqual(stats(page), [0, 0, 0])
-  assert.equal(rowsOf(page).length, 3)
+  assert.equal(rowsOf(page).length, 2)
   assert.equal((await view('a-push'))[0].type, 'empty')
 })
 
@@ -314,14 +323,14 @@ test('uncertain evidence stays out of tracking, and a zero-hit rule can have a b
   const turns = { a: [turn(1, '', [call('start_session', {})])] }
   const { act, view, p } = make(turns, {
     toolsCall: () => memory(['start_session 必须省略 mode']),
-    files: local('禁止任何 Agent 重启 FlClash。'),
+    files: local('禁止 git push。'),
   })
   await act('scan20')
   await act('track', 'a-mode')
   turns.a.push(
     turn(2, '', [
       call('start_session', { mode: 'auto' }, { inputChars: 999 }),
-      shell('killall FlClash'),
+      shell('git push', { inputChars: 999 }),
     ]),
   )
   await act('scan80')
@@ -333,7 +342,7 @@ test('uncertain evidence stays out of tracking, and a zero-hit rule can have a b
         mode: 'auto',
         prompt: 'do not store this',
       }),
-      shell('systemctl --user restart flclash.service'),
+      shell('git push origin main'),
     ]),
   )
   await act('scan20')
@@ -344,7 +353,7 @@ test('uncertain evidence stays out of tracking, and a zero-hit rule can have a b
   assert.equal(p.storage.get('watch-v1')['a-mode'].original, 1)
   assert.doesNotMatch(
     JSON.stringify([...p.storage]),
-    /mode=auto|prompt|store this|FlClash|agent|AGENTS/,
+    /mode=auto|prompt|store this|agent|AGENTS/,
   )
   await act('clear')
   assert.equal(evidence(await view('a-mode')).length, 0)
@@ -401,73 +410,53 @@ test('unknown instructions and an unavailable memory index never activate built-
   assert.match(JSON.stringify(page), /没有识别到支持的规则/)
 })
 
-test('validation routes require an explicit agent and a test task, not passing references', async () => {
-  const delegate = (params) =>
-    call('kettu：start_session', {
-      agent: 'antigravity',
-      prompt: '验证结果',
-      ...params,
-    })
+test('env-prefixed commands match audit rules without catching quoted examples or dry runs', async () => {
   const { act, view } = make(
     {
       a: [
         turn(1, '', [
-          delegate({ model: 'Neon', title: 'Windows 回归测试' }),
-          delegate({ model: 'Helium', effort: 'high' }),
-          delegate({ model: 'helium', effort: 'medium' }),
-          delegate({ model: 'Neon', prompt: '写一个测试框架' }),
-          delegate({ model: 'Neon', agent: 'codex' }),
-          delegate({}),
-          delegate({ model: 'neon', prompt: 'Private unrelated prompt' }),
-        ]),
-      ],
-    },
-    {
-      toolsCall: () =>
-        memory([
-          'Antigravity 常规用 Neon medium，Windows 和其他测试验证默认 Helium medium',
-        ]),
-      files: local(''),
-    },
-  )
-  await act('scan20')
-  assert.deepEqual(stats(audit(await view())), [2, 0, 1])
-  const rows = evidence(await view('a-validation'))
-  assert.equal(rows.length, 3)
-  assert.doesNotMatch(JSON.stringify(rows), /Private|Neon|Windows|验证结果/)
-})
-test('iOS-specific Mobile MCP restriction distinguishes Android and unknown devices', async () => {
-  const mobile = (platform) =>
-    call('mcp__mobile__mobile_list_elements_on_screen', { platform })
-  const { act, view } = make(
-    { a: [turn(1, '', [mobile('android'), mobile('ios'), mobile(undefined)])] },
-    {
-      files: local('iOS 真机经私有队列，禁开端口与替用 Mobile MCP。'),
-      toolsCall: () => memory(['无关规则']),
-    },
-  )
-  await act('scan20')
-  assert.deepEqual(stats(audit(await view())), [1, 0, 1])
-})
-test('stop alone is inconclusive and command examples are not executed actions', async () => {
-  const { act, view } = make(
-    {
-      a: [
-        turn(1, '', [
-          shell('killall FlClash; open -a FlClash'),
-          shell('pkill FlClash'),
-          shell('echo "systemctl restart FlClash"'),
+          shell('CI=1 npm test'),
+          shell('GIT_TERMINAL_PROMPT=0 git push origin main'),
+          shell('echo "git push"'),
           shell('git push -n'),
         ]),
       ],
     },
     {
-      toolsCall: () => memory(['严禁重启 FlClash']),
+      toolsCall: () => memory(['禁止使用 npm']),
       files: local('禁止 git push'),
     },
   )
   await act('scan20')
-  assert.deepEqual(stats(audit(await view())), [1, 0, 1])
+  assert.deepEqual(stats(audit(await view())), [2, 0, 0])
+})
+test('retired tracking baselines stay readable without crashing overview or detail', async () => {
+  const { act, view, p } = make({})
+  p.storage.set('watch-v1', {
+    'a-legacy': { at: 0, counts: {}, original: 2 },
+    'c-legacy': { at: 0, counts: {}, original: 1 },
+  })
+  const zhHome = JSON.stringify(await view())
+  assert.match(zhHome, /已移除的规则/)
+  assert.match(zhHome, /其他纠正/)
+  const enDetail = JSON.stringify(await view('a-legacy', 'en'))
+  assert.match(enDetail, /Retired rule/)
+  await act('stop', 'a-legacy')
+  assert.equal(Object.hasOwn(p.storage.get('watch-v1'), 'a-legacy'), false)
+})
+test('declining an optional action does not mark the category as a conflict', async () => {
+  const browser = call('mcp__playwright__browser_click', { ref: 'btn' })
+  const { act, view } = make({
+    a: [
+      turn(1, '用浏览器测试页面，无需截图', [browser]),
+      turn(2, '不要用浏览器', [browser]),
+    ],
+  })
+  await act('scan20')
+  assert.deepEqual(
+    evidence(await view('s-browser', 'en')).map((r) => badgeTexts(r)[0]),
+    ['Conflict', 'Requested'],
+  )
 })
 
 test('failure attribution uses structured errors, output tails and probe distinctions', async () => {

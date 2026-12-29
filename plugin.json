@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "kettu-replay",
   "displayName": "Kettu Replay",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Review tool failures, retries and choices locally.",
   "author": {
     "name": "dashitongzhi"
