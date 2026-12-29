@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Kettu Replay icon">
+  <defs>
+    <linearGradient id="bg-grad" x1="0.12" y1="0" x2="0.88" y2="1">
+      <stop offset="0%" stop-color="#193A44"/>
+      <stop offset="52%" stop-color="#10252C"/>
+      <stop offset="100%" stop-color="#09161B"/>
+    </linearGradient>
+    <radialGradient id="bg-glow" cx="0.72" cy="0.24" r="0.62">
+      <stop offset="0%" stop-color="#2F727C" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#1B464F" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#09161B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-warm-glow" cx="0.66" cy="0.42" r="0.44">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#09161B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9F1F3" stop-opacity="0.24"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="back-card-grad" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#5B8C97"/>
+      <stop offset="55%" stop-color="#406A75"/>
+      <stop offset="100%" stop-color="#2C4E58"/>
+    </linearGradient>
+    <linearGradient id="front-card-grad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="65%" stop-color="#F3EEE4"/>
+      <stop offset="100%" stop-color="#E3DDD0"/>
+    </linearGradient>
+    <linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#23424B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#23424B" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="bookmark-grad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FFC94A"/>
+      <stop offset="48%" stop-color="#F97D1E"/>
+      <stop offset="100%" stop-color="#DF4B2A"/>
+    </linearGradient>
+    <linearGradient id="bookmark-sheen-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF6D6" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#FFF6D6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#F97D1E" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-back-card">
+      <path d="M 254 186 L 606 186 C 656.8 186 698 227.2 698 278 L 698 498 C 698 548.8 656.8 590 606 590 L 254 590 C 203.2 590 162 548.8 162 498 L 162 278 C 162 227.2 203.2 186 254 186 Z"/>
+    </clipPath>
+    <clipPath id="clip-front-card">
+      <path d="M 358 318 L 764 318 C 818 318 862 362 862 416 L 862 638 C 862 692 818 736 764 736 L 456 736 C 438 736 420 742 406 753 L 304 832 C 284 848 254 833 254 808 L 254 416 C 254 362 298 318 358 318 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="layer-background">
+    <path d="M 228 0 L 796 0 C 921.9 0 1024 102.1 1024 228 L 1024 796 C 1024 921.9 921.9 1024 796 1024 L 228 1024 C 102.1 1024 0 921.9 0 796 L 0 228 C 0 102.1 102.1 0 228 0 Z" fill="url(#bg-grad)"/>
+    <path d="M 228 0 L 796 0 C 921.9 0 1024 102.1 1024 228 L 1024 796 C 1024 921.9 921.9 1024 796 1024 L 228 1024 C 102.1 1024 0 921.9 0 796 L 0 228 C 0 102.1 102.1 0 228 0 Z" fill="url(#bg-glow)"/>
+    <path d="M 228 0 L 796 0 C 921.9 0 1024 102.1 1024 228 L 1024 796 C 1024 921.9 921.9 1024 796 1024 L 228 1024 C 102.1 1024 0 921.9 0 796 L 0 228 C 0 102.1 102.1 0 228 0 Z" fill="url(#bg-warm-glow)"/>
+  </g>
+
+  <g id="layer-history-turn">
+    <path d="M 254 186 L 606 186 C 656.8 186 698 227.2 698 278 L 698 498 C 698 548.8 656.8 590 606 590 L 254 590 C 203.2 590 162 548.8 162 498 L 162 278 C 162 227.2 203.2 186 254 186 Z" fill="url(#back-card-grad)"/>
+    <g clip-path="url(#clip-back-card)">
+      <path d="M 340 296 L 720 296 L 720 620 L 234 620 L 234 398 C 234 342 280 296 340 296 Z" fill="#08161C" fill-opacity="0.26"/>
+      <path d="M 254 186 L 606 186 C 656.8 186 698 227.2 698 278 L 698 498 C 698 548.8 656.8 590 606 590 L 254 590 C 203.2 590 162 548.8 162 498 L 162 278 C 162 227.2 203.2 186 254 186 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="10"/>
+    </g>
+  </g>
+
+  <g id="layer-active-turn">
+    <path d="M 358 318 L 764 318 C 818 318 862 362 862 416 L 862 638 C 862 692 818 736 764 736 L 456 736 C 438 736 420 742 406 753 L 304 832 C 284 848 254 833 254 808 L 254 416 C 254 362 298 318 358 318 Z" fill="url(#front-card-grad)"/>
+    <g clip-path="url(#clip-front-card)">
+      <path d="M 367 448 L 465 448 C 479.9 448 492 460.1 492 475 L 492 475 C 492 489.9 479.9 502 465 502 L 367 502 C 352.1 502 340 489.9 340 475 L 340 475 C 340 460.1 352.1 448 367 448 Z" fill="url(#line-grad)"/>
+      <path d="M 367 550 L 509 550 C 523.9 550 536 562.1 536 577 L 536 577 C 536 591.9 523.9 604 509 604 L 367 604 C 352.1 604 340 591.9 340 577 L 340 577 C 340 562.1 352.1 550 367 550 Z" fill="url(#line-grad)"/>
+      <path d="M 600 266 L 752 266 C 771.0 266 786 281.0 786 300 L 786 584 C 786 607 760 618 744 606 L 690 559 C 681 553 671 553 662 559 L 608 606 C 592 618 566 607 566 584 L 566 300 C 566 281.0 581.0 266 600 266 Z" fill="#4A2B18" fill-opacity="0.07"/>
+      <path d="M 604 257 L 750 257 C 767.9 257 782 271.1 782 289 L 782 578 C 782 599 758 610 742 598 L 690 550 C 682 544 672 544 664 550 L 612 598 C 596 610 572 599 572 578 L 572 289 C 572 271.1 586.1 257 604 257 Z" fill="#4A2B18" fill-opacity="0.09"/>
+      <path d="M 358 318 L 764 318 C 818 318 862 362 862 416 L 862 638 C 862 692 818 736 764 736 L 456 736 C 438 736 420 742 406 753 L 304 832 C 284 848 254 833 254 808 L 254 416 C 254 362 298 318 358 318 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="8"/>
+    </g>
+  </g>
+
+  <g id="layer-evidence-bookmark">
+    <path d="M 606 248 L 750 248 C 766.8 248 780 261.2 780 278 L 780 572 C 780 591 758 602 742 590 L 690 541 C 683 535 673 535 666 541 L 614 590 C 598 602 576 591 576 572 L 576 278 C 576 261.2 589.2 248 606 248 Z" fill="url(#bookmark-grad)"/>
+    <path d="M 678 248 L 750 248 C 767 248 780 261 780 278 L 780 572 C 780 591 758 602 742 590 L 690 541 C 684 536 678 536 678 536 Z" fill="#B83214" fill-opacity="0.08"/>
+    <path d="M 606 248 L 750 248 C 767 248 780 261 780 278 L 780 390 L 576 390 L 576 278 C 576 261 589 248 606 248 Z" fill="url(#bookmark-sheen-grad)"/>
+  </g>
+
+  <g id="layer-rim">
+    <path d="M 228 5 L 796 5 C 919.1 5 1019 104.9 1019 228 L 1019 796 C 1019 919.1 919.1 1019 796 1019 L 228 1019 C 104.9 1019 5 919.1 5 796 L 5 228 C 5 104.9 104.9 5 228 5 Z" fill="none" stroke="url(#rim-grad)" stroke-width="10"/>
+  </g>
+</svg>
