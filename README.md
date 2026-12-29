@@ -1,12 +1,12 @@
 # Kettu Replay
 
-[简体中文](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/README.zh-CN.md) · [Download v0.3.2](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.2) · [MIT license](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/LICENSE)
+[简体中文](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.3/README.zh-CN.md) · [Download v0.3.3](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.3) · [MIT license](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.3/LICENSE)
 
 Review failed tool calls, repeated attempts and tool choices in recent Kettu sessions. Open the original session from a finding to see what happened. Scans run on demand, entirely on your computer.
 
 ## Install and run
 
-1. Download `kettu-replay-0.3.2.zip` from the GitHub release and extract it. You can also use the source folder containing `plugin.json`.
+1. Download `kettu-replay-0.3.3.zip` from the GitHub release and extract it. You can also use the source folder containing `plugin.json`.
 2. In Kettu, go to **Marketplace → Add → From a folder or file…**. Select the folder, review the permissions below and install. The plugin needs no Node.js installation, credentials or external service.
 3. Open **Replay** in the sidebar. Scan the latest 20 or 80 sessions. Open **Tools** for failures or **Tool choice** for interface usage. Select a finding, then an evidence row to open its session.
 

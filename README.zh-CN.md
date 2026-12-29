@@ -1,12 +1,12 @@
 # Kettu Replay · 会话复盘
 
-[English](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/README.md) · [下载 v0.3.2](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.2) · [MIT 许可](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.2/LICENSE)
+[English](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.3/README.md) · [下载 v0.3.3](https://github.com/dashitongzhi/kettu-replay/releases/tag/v0.3.3) · [MIT 许可](https://github.com/dashitongzhi/kettu-replay/blob/v0.3.3/LICENSE)
 
 在本机回看 Kettu 会话，找出失败原因、连续重试和需要复核的工具选择。每条证据都能带你回到原会话。插件不会自动扫描，也不连接外部服务。
 
 ## 安装与首次扫描
 
-1. 从 GitHub Releases 下载 `kettu-replay-0.3.2.zip` 并解压。也可以使用包含 `plugin.json` 的源码目录。
+1. 从 GitHub Releases 下载 `kettu-replay-0.3.3.zip` 并解压。也可以使用包含 `plugin.json` 的源码目录。
 2. 在 Kettu 的「市场 → 添加 → 从文件夹或文件添加」中选择该目录，核对下方权限后安装。使用插件无需安装 Node.js 或提供密钥。
 3. 在左侧栏打开「会话复盘」，点击「扫描最近 20 个会话」，也可选最近 80 个。打开「工具」看失败归因，或在「工具选择」中核对某个操作。点证据行可打开原会话。
 
