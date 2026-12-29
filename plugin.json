@@ -1,0 +1,77 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "kettu-replay",
+  "displayName": "Kettu Replay",
+  "version": "0.3.0",
+  "description": "Review tool failures, retries and choices locally.",
+  "author": {
+    "name": "dashitongzhi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dashitongzhi/kettu-replay",
+  "category": "devtools",
+  "extensions": {
+    "sh.kettu": {
+      "format": 1,
+      "api": 1,
+      "script": "./sh.kettu/main.js",
+      "title": {
+        "en": "Kettu Replay",
+        "zh-CN": "Kettu Replay · 会话复盘"
+      },
+      "description": {
+        "en": "Review tool failures, retries and choices locally.",
+        "zh-CN": "在本机复盘会话，分析工具失败、反复重试和工具选择。"
+      },
+      "permissions": [
+        "sessions.summary",
+        "sessions.content",
+        "memory",
+        "files.read"
+      ],
+      "views": [
+        {
+          "id": "replay",
+          "kind": "page",
+          "title": {
+            "en": "Kettu Replay",
+            "zh-CN": "会话复盘"
+          },
+          "icon": "reload",
+          "pane": true
+        },
+        {
+          "id": "finding",
+          "kind": "page",
+          "title": {
+            "en": "Review evidence",
+            "zh-CN": "复盘详情"
+          },
+          "icon": "search"
+        }
+      ],
+      "slots": [
+        {
+          "slot": "sidebar.page",
+          "id": "replay-page",
+          "title": {
+            "en": "Replay",
+            "zh-CN": "会话复盘"
+          },
+          "icon": "reload",
+          "view": "replay"
+        }
+      ],
+      "actions": [
+        {
+          "id": "open",
+          "title": {
+            "en": "Open Kettu Replay",
+            "zh-CN": "打开 Kettu Replay 会话复盘"
+          },
+          "icon": "reload"
+        }
+      ]
+    }
+  }
+}

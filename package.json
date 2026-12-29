@@ -1,0 +1,25 @@
+{
+  "name": "kettu-replay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup:sdk": "node scripts/setup-sdk.mjs",
+    "test": "node --test test/plugin.test.mjs",
+    "check": "tsc -p jsconfig.json",
+    "preflight": "npm run verify && node scripts/package.mjs --check",
+    "package": "npm run verify && node scripts/package.mjs",
+    "verify": "node --check sh.kettu/main.js && npm run check && npm test"
+  },
+  "devDependencies": {
+    "@kettuai/plugin-api": "file:.sdk/packages/plugin-api",
+    "typescript": "6.0.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dashitongzhi/kettu-replay.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

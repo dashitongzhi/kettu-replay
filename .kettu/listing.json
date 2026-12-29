@@ -1,0 +1,17 @@
+{
+  "language": "en",
+  "name": "Kettu Replay",
+  "description": "Review tool failures, retries and choices locally.",
+  "tags": [
+    "audit",
+    "sessions",
+    "developer-tools",
+    "privacy"
+  ],
+  "locales": {
+    "zh-CN": {
+      "name": "Kettu Replay · 会话复盘",
+      "description": "在本机复盘会话，分析工具失败、反复重试和工具选择。"
+    }
+  }
+}
